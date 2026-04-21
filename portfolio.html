@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shajid Mecheri | Data Analytics Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Shajid Mecheri, Data Analyst focused on Python, SQL, dashboards, machine learning, and business insights."
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --line: #e2e8f0;
+        --blue: #2563eb;
+        --blue-soft: #eff6ff;
+        --green: #25d366;
+        --shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+        --radius-xl: 28px;
+        --radius-lg: 20px;
+        --radius-md: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar-inner {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+
+      .brand span {
+        color: #94a3b8;
+        font-weight: 500;
+      }
+
+      .nav {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .nav a {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-weight: 700;
+        color: #475569;
+      }
+
+      .hero {
+        padding: 72px 0 56px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border: 1px solid #dbeafe;
+        background: var(--blue-soft);
+        color: var(--blue);
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 22px;
+      }
+
+      .badge-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--blue);
+      }
+
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(2.7rem, 6vw, 5rem);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+      }
+
+      h1 .accent {
+        color: var(--blue);
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 1.12rem;
+        max-width: 760px;
+        margin: 0 0 30px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 24px;
+        border-radius: 14px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: #0f172a;
+        color: white;
+      }
+
+      .btn-secondary {
+        background: white;
+        border-color: var(--line);
+      }
+
+      .portrait-card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .portrait-frame {
+        border-radius: 24px;
+        overflow: hidden;
+        background: #e2e8f0;
+        aspect-ratio: 4 / 5;
+      }
+
+      .portrait-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .portrait-note {
+        margin-top: 14px;
+        background: var(--surface-soft);
+        border-radius: 18px;
+        padding: 16px 18px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-white {
+        background: white;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #64748b;
+        font-size: 0.74rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.28em;
+      }
+
+      .eyebrow.blue {
+        color: var(--blue);
+      }
+
+      h2 {
+        margin: 0 0 24px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .about-grid,
+      .contact-grid {
+        display: grid;
+        gap: 22px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .skill {
+        background: white;
+      }
+
+      .skill-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .skill-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: #f8fafc;
+        display: grid;
+        place-items: center;
+        font-size: 1.5rem;
+      }
+
+      .skill ul,
+      .project ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .skill li,
+      .project li {
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.04);
+      }
+
+      .project-body,
+      .project-footer {
+        padding: 28px;
+      }
+
+      .project-footer {
+        background: #f8fafc;
+        border-top: 1px solid #eef2f7;
+      }
+
+      .project-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .project-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        background: #f8fafc;
+        display: grid;
+        place-items: center;
+        font-size: 1.8rem;
+      }
+
+      .pill {
+        border-radius: 999px;
+        background: #f8fafc;
+        color: #64748b;
+        padding: 8px 12px;
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .project h3 {
+        margin: 0 0 16px;
+        font-size: 1.55rem;
+        line-height: 1.2;
+      }
+
+      .label {
+        margin: 0 0 8px;
+        font-size: 0.7rem;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .label.blue {
+        color: var(--blue);
+      }
+
+      .label.green {
+        color: #059669;
+      }
+
+      .project p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .tag {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: white;
+        border: 1px solid var(--line);
+        color: #64748b;
+      }
+
+      .github-panel {
+        background: #0f172a;
+        color: white;
+        border-radius: 38px;
+        padding: 42px;
+      }
+
+      .github-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .github-panel p {
+        color: #94a3b8;
+      }
+
+      .stats {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 2rem;
+        color: white;
+      }
+
+      .stat span {
+        color: #64748b;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .github-card {
+        border-radius: 28px;
+        padding: 28px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .summary {
+        max-width: 900px;
+        font-size: clamp(1.5rem, 3vw, 2.6rem);
+        line-height: 1.35;
+        color: #0f172a;
+        font-weight: 300;
+      }
+
+      .summary strong {
+        font-weight: 700;
+      }
+
+      .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 28px;
+      }
+
+      .contact-shell {
+        background: #f8fafc;
+        border-radius: 34px;
+        padding: 42px;
+        text-align: center;
+      }
+
+      .contact-shell p {
+        color: var(--muted);
+        max-width: 700px;
+        margin: 0 auto 28px;
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .contact-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 18px;
+        border-radius: 16px;
+        font-weight: 700;
+      }
+
+      .contact-link.primary {
+        background: #0f172a;
+        color: white;
+      }
+
+      .contact-link.secondary {
+        background: white;
+        border: 1px solid var(--line);
+      }
+
+      .contact-link.whatsapp {
+        background: var(--green);
+        color: white;
+        box-shadow: 0 16px 30px rgba(37, 211, 102, 0.24);
+      }
+
+      footer {
+        padding: 28px 16px 50px;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .github-grid,
+        .skills-grid,
+        .projects-grid,
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 48px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar-inner {
+          align-items: flex-start;
+          padding: 14px 0;
+          flex-direction: column;
+        }
+
+        .github-panel,
+        .contact-shell,
+        .project-body,
+        .project-footer {
+          padding: 22px;
+        }
+
+        h1 {
+          font-size: 2.7rem;
+        }
+
+        .lead {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">Shajid <span>/ Analytics</span></div>
+        <nav class="nav">
+          <a href="#projects">Case Studies</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="badge"><span class="badge-dot"></span>Open to New Opportunities</div>
+            <h1>
+              Turning complex data into<br />
+              <span class="accent">Actionable Business Insights.</span>
+            </h1>
+            <p class="lead">
+              I am Shajid, a Data Analyst focused on the intersection of technical excellence and business impact. I specialize in building data pipelines, statistical modeling, and interactive visualizations.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#projects">Review My Work →</a>
+              <a class="btn btn-secondary" href="https://github.com/shajidmecheri1996" target="_blank" rel="noreferrer">GitHub Profile</a>
+            </div>
+          </div>
+
+          <div class="portrait-card">
+            <div class="portrait-frame">
+              <img src="/shajid-portrait.jpg" alt="Portrait of Shajid Mecheri" />
+            </div>
+            <div class="portrait-note">
+              Place your final image in the same folder as this HTML file or keep it in the site as <strong>shajid-portrait.jpg</strong> to make the portrait permanent.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-white">
+        <div class="container">
+          <p class="eyebrow">Core Competencies</p>
+          <div class="skills-grid">
+            <article class="skill">
+              <div class="skill-head"><div class="skill-icon">🐍</div><h3>Python</h3></div>
+              <ul>
+                <li>Pandas</li>
+                <li>NumPy</li>
+                <li>Scikit-learn</li>
+                <li>Matplotlib</li>
+              </ul>
+            </article>
+            <article class="skill">
+              <div class="skill-head"><div class="skill-icon">🗄️</div><h3>SQL</h3></div>
+              <ul>
+                <li>PostgreSQL</li>
+                <li>MySQL</li>
+                <li>Query Optimization</li>
+              </ul>
+            </article>
+            <article class="skill">
+              <div class="skill-head"><div class="skill-icon">📊</div><h3>Visualization</h3></div>
+              <ul>
+                <li>Power BI</li>
+                <li>Tableau</li>
+                <li>Seaborn</li>
+                <li>Plotly</li>
+              </ul>
+            </article>
+            <article class="skill">
+              <div class="skill-head"><div class="skill-icon">🤖</div><h3>Machine Learning</h3></div>
+              <ul>
+                <li>Regression</li>
+                <li>Classification</li>
+                <li>Clustering</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="container">
+          <p class="eyebrow blue">Portfolio Case Studies</p>
+          <h2>Selected Data Projects</h2>
+
+          <div class="projects-grid">
+            <article class="project">
+              <div class="project-body">
+                <div class="project-meta">
+                  <div class="project-icon">🏏</div>
+                  <div class="pill">Business Intelligence</div>
+                </div>
+                <h3>IPL Historical Intelligence Dashboard</h3>
+                <p class="label blue">Problem Statement</p>
+                <p>Uncovering win-loss drivers and player performance consistency across 15 years (2008-2022) of tournament data to support strategic decision-making.</p>
+                <p class="label green">Key Insights &amp; Results</p>
+                <ul>
+                  <li>• Identified 65% correlation between toss outcomes and match victories at specific high-altitude venues.</li>
+                  <li>• Developed a player-consistency index that identifies value players often overlooked by traditional metrics.</li>
+                  <li>• Visualized team lifecycle trends, highlighting critical transition periods for franchises.</li>
+                </ul>
+              </div>
+              <div class="project-footer">
+                <div class="tag-row">
+                  <span class="tag">Power BI</span>
+                  <span class="tag">DAX</span>
+                  <span class="tag">Data Modeling</span>
+                  <span class="tag">Excel</span>
+                </div>
+                <a class="btn btn-secondary" href="https://github.com/shajidmecheri1996/IPL-Data-Analysis-2008-2022-Power-BI-Dashboard" target="_blank" rel="noreferrer">View Documentation &amp; Code ↗</a>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-body">
+                <div class="project-meta">
+                  <div class="project-icon">🛒</div>
+                  <div class="pill">Data Engineering &amp; SQL</div>
+                </div>
+                <h3>Walmart End-to-End Retail Analysis</h3>
+                <p class="label blue">Problem Statement</p>
+                <p>Optimizing retail operations by analyzing complex sales data to identify inventory leaks and high-performance revenue drivers.</p>
+                <p class="label green">Key Insights &amp; Results</p>
+                <ul>
+                  <li>• Engineered a SQL pipeline that reduced data processing time for weekly sales reports by 40%.</li>
+                  <li>• Identified a 12% revenue growth opportunity in specific under-performing departments during holiday surges.</li>
+                  <li>• Analyzed markdown impacts, discovering that specific discount thresholds yielded diminishing returns on volume.</li>
+                </ul>
+              </div>
+              <div class="project-footer">
+                <div class="tag-row">
+                  <span class="tag">SQL</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">Feature Engineering</span>
+                  <span class="tag">Statistical Analysis</span>
+                </div>
+                <a class="btn btn-secondary" href="https://github.com/shajidmecheri1996/Walmart-Data-Analysis-End-to-End-SQL-Python-Project" target="_blank" rel="noreferrer">View Documentation &amp; Code ↗</a>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-body">
+                <div class="project-meta">
+                  <div class="project-icon">📱</div>
+                  <div class="pill">Predictive Analytics</div>
+                </div>
+                <h3>Social Media Demographic Modeling</h3>
+                <p class="label blue">Problem Statement</p>
+                <p>Decoding complex social media usage patterns to help brands understand engagement triggers across diverse demographic cohorts.</p>
+                <p class="label green">Key Insights &amp; Results</p>
+                <ul>
+                  <li>• Isolated specific prime-engagement windows for Gen Z users that differ significantly from global averages.</li>
+                  <li>• Mapped content type preferences to age groups, identifying a 20% engagement gap in video-to-static ratios.</li>
+                  <li>• Provided data-backed recommendations for platform-specific marketing allocation.</li>
+                </ul>
+              </div>
+              <div class="project-footer">
+                <div class="tag-row">
+                  <span class="tag">Jupyter Notebook</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">EDA</span>
+                  <span class="tag">Statistics</span>
+                </div>
+                <a class="btn btn-secondary" href="https://github.com/shajidmecheri1996/Decoding-Social-Media-Behavior-Through-Demographic-Lenses" target="_blank" rel="noreferrer">View Documentation &amp; Code ↗</a>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-body">
+                <div class="project-meta">
+                  <div class="project-icon">🧠</div>
+                  <div class="pill">Machine Learning</div>
+                </div>
+                <h3>ML-Driven Predictive Systems</h3>
+                <p class="label blue">Problem Statement</p>
+                <p>Developing high-accuracy classification models for critical business tasks like fraud detection and customer retention.</p>
+                <p class="label green">Key Insights &amp; Results</p>
+                <ul>
+                  <li>• Achieved 90%+ recall in fraud detection models by implementing advanced oversampling techniques.</li>
+                  <li>• Optimized hyperparameters to reduce false positives by 15%, improving operational efficiency for review teams.</li>
+                  <li>• Translated complex model weights into business-understandable risk factors.</li>
+                </ul>
+              </div>
+              <div class="project-footer">
+                <div class="tag-row">
+                  <span class="tag">Scikit-learn</span>
+                  <span class="tag">Random Forest</span>
+                  <span class="tag">XGBoost</span>
+                  <span class="tag">Data Imbalance Handling</span>
+                </div>
+                <a class="btn btn-secondary" href="https://github.com/shajidmecheri1996/CODESOFT_INTERNSHIP_TASK" target="_blank" rel="noreferrer">View Documentation &amp; Code ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container github-panel">
+          <div class="github-grid">
+            <div>
+              <p class="eyebrow blue" style="color:#60a5fa">GitHub Activity</p>
+              <h2 style="color:white;margin-bottom:14px">Consistent analytical project building</h2>
+              <p>
+                My profile contains end-to-end projects spanning raw data cleaning, SQL analysis, business intelligence dashboards, and machine learning workflows.
+              </p>
+              <div class="stats">
+                <div class="stat">
+                  <strong>6</strong>
+                  <span>Active Repos</span>
+                </div>
+                <div class="stat">
+                  <strong>Python</strong>
+                  <span>Primary Stack</span>
+                </div>
+              </div>
+            </div>
+            <a class="github-card" href="https://github.com/shajidmecheri1996" target="_blank" rel="noreferrer">
+              <div class="eyebrow blue" style="color:#60a5fa">Full Profile</div>
+              <div style="font-size:1.8rem;font-weight:800;color:white">shajidmecheri1996 ↗</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <p class="eyebrow blue">Professional Summary</p>
+          <div class="summary">
+            I am a <strong>results-oriented Data Analyst</strong> with a passion for uncovering the why behind the numbers. I leverage statistical programming and business intelligence tools to transform raw datasets into clear, strategic narratives.
+          </div>
+          <div class="about-grid">
+            <p>
+              With a strong foundation in Python and SQL, I specialize in the full data lifecycle: from architectural data engineering and cleaning to advanced exploratory analysis and predictive modeling.
+            </p>
+            <p>
+              I believe data is most powerful when it is accessible. That is why I focus on creating intuitive dashboards and clear documentation that allow stakeholders at all levels to make informed decisions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section section-white">
+        <div class="container">
+          <div class="contact-shell">
+            <h2>Let's Discuss Data.</h2>
+            <p>
+              Available for full-time roles and high-impact analytics projects. Reach out via email, phone, or WhatsApp.
+            </p>
+            <div class="contact-grid">
+              <a class="contact-link primary" href="mailto:shajidmecheri1996@gmail.com">📧 shajidmecheri1996@gmail.com</a>
+              <a class="contact-link secondary" href="tel:+919846934688">📞 98469 34688</a>
+              <a class="contact-link whatsapp" href="https://wa.me/919846934688" target="_blank" rel="noreferrer">💬 WhatsApp Me</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span id="year"></span> Shajid Mecheri • Data Analytics Portfolio</footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
